@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a Fake Widevine Gives Away</title>
+<meta name="description" content="How a Widevine module, its security levels and a license request help a detector tell a real browser from a stub, and where the test stops.">
+<link rel="canonical" href="https://fpleak.github.io/widevine-fake.html">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="What a Fake Widevine Gives Away">
+<meta property="og:description" content="How a Widevine module, its security levels and a license request help a detector tell a real browser from a stub, and where the test stops.">
+<meta property="og:url" content="https://fpleak.github.io/widevine-fake.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://fpleak.github.io/widevine.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What a Fake Widevine Gives Away","datePublished":"2026-12-09","author":{"@type":"Organization","name":"FPLeak","url":"https://fpleak.com/"},"image":"https://fpleak.github.io/widevine.webp","mainEntityOfPage":"https://fpleak.github.io/widevine-fake.html"}</script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28">FPLeak notes</a><nav><a href="/">Notes</a><a href="https://fpleak.com/">fpleak.com</a></nav></div></header>
+<main><div class="wrap">
+<article>
+<h1>What a Fake Widevine Gives Away</h1>
+<p class="meta">December 9, 2026</p>
+<figure><img src="/widevine.webp" alt="A glowing green padlock with a play button on it, joined by thin circuit lines" width="1200" height="675"></figure>
+<p>Most people meet Widevine as the reason a streaming service refuses to play in full quality, and only a bit later does it dawn on them that the same module works as a lie detector. I run <a href="https://fpleak.com/">fpleak.com</a>, which has a DRM test, and I also write an anti-detect browser that is still in beta, so I have a professional interest in how fakes get caught.</p>
+<p>Widevine is Google's DRM system, built into Chrome, Edge, Firefox, Android and most smart TVs, and streaming services reach it through the Encrypted Media Extensions API. The module reports a security level. L1 decrypts and decodes in secure hardware and is what HD and 4K streams require, while L3 does the same work in software and is what desktop browsers usually get, which is why services cap it at lower resolutions. Safari sits this out and uses Apple's FairPlay instead.</p>
+<p>The part that interests a detector is that a real module is hard to imitate. The test on my page checks whether the media key functions still belong to the browser or have been replaced by a script, lists the key systems the browser offers, reads the robustness levels the module accepts, from SW_SECURE_CRYPTO at the bottom to HW_SECURE_ALL at the top, and finally asks for a license request, because a genuine module produces a signed one and a stub produces nothing or something malformed. Every one of those steps is a separate place where a fake can slip.</p>
+<p>That is why headless browsers and many automation setups, which often ship without a working Widevine, stand out, and why a profile that pretends to support DRM by patching the media functions stands out in a different way: the integrity step reports them as patched. Even an honest module adds a little to a fingerprint, since the set of key systems and levels differs between browsers, systems and devices, much like a graphics card or a font list does.</p>
+<p>Two limits are worth saying out loud. A missing Widevine proves nothing on its own, because Chromium builds, some Linux packages and a Firefox setting can all remove it, and a clean result shows only that this one layer agrees with the rest, not that the browser is genuine. The test also never talks to a streaming service: the license request is created and examined inside your own browser and is not sent to any license server.</p>
+</article>
+</div></main>
+<footer><div class="wrap">Notes by the person who runs <a href="https://fpleak.com/">fpleak.com</a>.</div></footer>
+</body>
+</html>
